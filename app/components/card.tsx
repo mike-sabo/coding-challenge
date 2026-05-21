@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import type { ImageObj } from "~/routes/home";
+import Favorite from "./favorite";
 
 export default function Card({
+    id,
     download_url,
     width,
     height,
@@ -17,8 +19,9 @@ export default function Card({
 
     return (
         <div
-            className="rounded-md block drop-shadow-lg p-2 drop-shadow-black bg-white hover:cursor-pointer"
+            className="rounded-md block drop-shadow-lg p-2 drop-shadow-black bg-white hover:cursor-pointer relative"
             onClick={showHideAuthor}>
+            <Favorite id={id} />
             <img
                 src={download_url}
                 width={width}
